@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MacroTracker — AI Food Intelligence & Nutrition Companion | MINI PROJECT BATCH 18</title>
+  <meta name="description" content="MacroTracker Web App: Real-time AI nutrition tracking, calorie counting, and regional Indian food macro intelligence. 100% Free, zero ads. MINI PROJECT BATCH 18 by DV STUDIOS." />
+  <meta name="keywords" content="MINI PROJECT BATCH 18, Mini Project Batch 18, MacroTracker, AI calorie counter, Indian food macro tracker, DV STUDIOS" />
+  <meta name="author" content="DV STUDIOS — MINI PROJECT BATCH 18" />
+  <meta name="robots" content="index, follow" />
+  <meta name="google-site-verification" content="5Aqxy6mXBSKeWlewPhQ1sBJ0GQ8Bdly8vD5iWF4XCwM" />
+  <link rel="canonical" href="https://macroscan26.vercel.app/" />
+  
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MacroTracker" />
+  <meta property="og:title" content="MacroTracker — AI Nutrition Companion | MINI PROJECT BATCH 18" />
+  <meta property="og:description" content="Instant Gemini AI food scanning & Indian nutrition tracking. 100% free with zero ads. MINI PROJECT BATCH 18." />
+  <meta property="og:url" content="https://macroscan26.vercel.app/" />
+  <meta property="og:image" content="https://macrotracker-landing.vercel.app/poster-desktop.jpg" />
+  <link rel="stylesheet" href="style.css?v=3.2.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+</head>
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash">
+    <!-- Central Content Area -->
+    <div class="splash-content">
+      <!-- High-Fidelity 3D Logo Image -->
+      <div class="splash-logo-container">
+        <img class="splash-logo-img" src="logo.jpg" alt="MacroTracker Logo" />
+      </div>
+    </div>
+    
+    <!-- Developed By DV Studios Footer -->
+    <div class="splash-footer">
+      <span class="footer-small">DEVELOPED BY</span>
+      <span class="footer-bold">DV STUDIOS</span>
+      <span class="footer-small" style="font-size: 0.65rem; letter-spacing: 0.1em; opacity: 0.8; margin-top: 3px;">MINI PROJECT BATCH 18</span>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app" class="hidden">
+
+    <!-- SCREENS -->
+    <div id="screen-home" class="screen active">
+      <div class="screen-inner">
+        <header class="home-header">
+          <div class="header-left">
+            <div class="app-logo-mini" style="border-radius: 50%; overflow: hidden; border: 1px solid var(--border); width: 38px; height: 38px; box-shadow: 0 4px 12px rgba(0,0,0,0.35);">
+              <img id="headerUserAvatar" src="logo.jpg" alt="MacroTracker Logo" style="width: 100%; height: 100%; object-fit: cover;" />
+            </div>
+            <div>
+              <p class="greeting">Dashboard</p>
+              <h2 class="user-name">Daily Nutrition</h2>
+              <p id="currentDateDisplay" style="font-size: 0.72rem; color: var(--text3); font-weight: 600; margin-top: 1px;"></p>
+            </div>
+          </div>
+          <div class="header-right dropdown-container" style="display: flex; align-items: center; gap: 8px;">
+            <button class="header-menu-btn" id="headerMenuBtn" aria-label="Menu" onclick="toggleHeaderDropdown(event)">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.2" fill="currentColor" class="svg-icon"><circle cx="12" cy="5" r="2"></circle><circle cx="12" cy="12" r="2"></circle><circle cx="12" cy="19" r="2"></circle></svg>
+            </button>
+            <div class="dropdown-menu glass-card hidden" id="headerDropdown">
+              <button class="dropdown-item" id="btnMenuAbout" onclick="openAboutModal(event)">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="margin-right: 6px;"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span>About Us</span>
+              </button>
+              <button class="dropdown-item" id="btnMenuContact" onclick="openContactModal(event)">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="margin-right: 6px;"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path></svg>
+                <span>Contact Us</span>
+              </button>
+              <button class="dropdown-item" id="btnMenuPrivacy" onclick="openPrivacyModal(event)">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="margin-right: 6px;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <span>Privacy Policy</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Daily Progress Dashboard -->
+        <div class="daily-card glass-card premium-dashboard">
+          <div class="dashboard-core">
+            <div class="daily-ring-wrap premium-gauge">
+              <svg class="daily-ring" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="43" stroke="var(--bg3)" stroke-width="6" fill="none"/>
+                <circle cx="50" cy="50" r="43" stroke="url(#ringGrad)" stroke-width="6" fill="none"
+                  stroke-linecap="round" stroke-dasharray="270.2" stroke-dashoffset="270.2"
+                  id="calRingCircle"/>
+                <defs>
+                  <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#10b981"/>
+                    <stop offset="100%" stop-color="#06b6d4"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div class="gauge-center-text">
+                <span class="daily-cal-num" id="todayCal">0</span>
+                <span class="daily-cal-unit" id="dailyCalGoalLbl">/ 2000 kcal</span>
+              </div>
+            </div>
+            <div class="gauge-percentage-pill" id="calPct">0%</div>
+          </div>
+          
+          <div class="dashboard-divider"></div>
+          
+          <div class="premium-cards-grid">
+            <!-- PROTEIN CARD CHIP -->
+            <div class="macro-card-chip protein-chip">
+              <div class="macro-chip-header">
+                <span class="macro-chip-title">Protein</span>
+                <span id="proteinPct" class="macro-chip-pct">0%</span>
+              </div>
+              <div id="todayProtein" class="macro-chip-val">0g / 125g</div>
+              <div class="macro-chip-progress-track">
+                <div id="proteinDashBar" class="macro-chip-progress-bar protein-bar"></div>
+              </div>
+            </div>
+            
+            <!-- CARBS CARD CHIP -->
+            <div class="macro-card-chip carbs-chip">
+              <div class="macro-chip-header">
+                <span class="macro-chip-title">Carbs</span>
+                <span id="carbsPct" class="macro-chip-pct">0%</span>
+              </div>
+              <div id="todayCarbs" class="macro-chip-val">0g / 250g</div>
+              <div class="macro-chip-progress-track">
+                <div id="carbsDashBar" class="macro-chip-progress-bar carbs-bar"></div>
+              </div>
+            </div>
+            
+            <!-- FAT CARD CHIP -->
+            <div class="macro-card-chip fat-chip">
+              <div class="macro-chip-header">
+                <span class="macro-chip-title">Fat</span>
+                <span id="fatPct" class="macro-chip-pct">0%</span>
+              </div>
+              <div id="todayFat" class="macro-chip-val">0g / 56g</div>
+              <div class="macro-chip-progress-track">
+                <div id="fatDashBar" class="macro-chip-progress-bar fat-bar"></div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Daily Water Intake Dashboard Card -->
+          <div class="dashboard-water-card" style="margin-top: 12px; background: rgba(6, 182, 212, 0.05); border: 1px solid rgba(6, 182, 212, 0.18); border-radius: 12px; padding: 12px 14px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;">
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--water, #06b6d4)" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                </svg>
+                <span style="font-weight: 700; font-size: 0.84rem; color: var(--text1); font-family: var(--font-display);">Water Intake</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <span id="heroWaterDisplay" style="font-size: 0.92rem; font-weight: 800; color: var(--water, #06b6d4); font-family: var(--font-display);">0 ml</span>
+                <span id="heroWaterGoal" style="font-size: 0.72rem; color: var(--text3); font-weight: 600;">/ 2,500 ml</span>
+                <span id="heroWaterPct" class="macro-chip-pct" style="color: var(--water, #06b6d4); background: rgba(6, 182, 212, 0.12); padding: 1px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; margin-left: 2px;">0%</span>
+              </div>
+            </div>
+            
+            <div class="hydration-bar-track" style="margin: 0 0 10px 0; height: 6px; background: rgba(6, 182, 212, 0.12); border-radius: 4px;">
+              <div id="heroWaterBar" class="hydration-bar-fill" style="width: 0%; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #38bdf8, var(--water, #06b6d4)); transition: width 0.4s ease;"></div>
+            </div>
+
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="hydration-btn" style="flex: 1; padding: 6px 4px; font-size: 0.75rem; border-radius: 8px;" onclick="logWater(-50)" title="Remove 50ml">
+                <span>-50 ml</span>
+              </button>
+              <button type="button" class="hydration-btn" style="flex: 1; padding: 6px 4px; font-size: 0.75rem; border-radius: 8px;" onclick="logWater(100)" title="Add 100ml">
+                <span>+100 ml</span>
+              </button>
+              <button type="button" class="hydration-btn" style="flex: 1; padding: 6px 4px; font-size: 0.75rem; border-radius: 8px;" onclick="logWater(250)" title="Add 250ml">
+                <span>+250 ml</span>
+              </button>
+            </div>
+          </div>
+          <!-- Today's Logged Foods Accordion -->
+          <div style="margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+            <button id="toggleLoggedFoodsBtn" class="cuisine-chip" style="margin: 0; width: 100%; border: none; font-size: 0.8rem; font-weight: 700; height: 38px; display: flex; align-items: center; justify-content: center; gap: 6px; background: rgba(16, 185, 129, 0.06); color: var(--text2);" onclick="toggleTodayLoggedFoods()">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" id="toggleLoggedFoodsIcon" style="transition: transform 0.3s ease;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              <span>View Today's Logged Foods</span>
+            </button>
+            <div id="todayLoggedFoodsList" class="hidden" style="display: flex; flex-direction: column; gap: 8px; margin-top: 4px;">
+              <!-- Today's logged foods list will render here -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity & Pedometer Card -->
+        <div id="activityCard" class="glass-card activity-dashboard" style="margin-top: 14px; padding: 16px 18px; cursor: pointer;" onclick="openPedometerModal()">
+          <!-- Header -->
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 9px;">
+              <div style="width: 32px; height: 32px; border-radius: 9px; background: rgba(0, 255, 136, 0.1); border: 1px solid rgba(0, 255, 136, 0.25); display: flex; align-items: center; justify-content: center;">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--neon)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="svg-icon">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 style="font-size: 0.96rem; font-weight: 700; margin: 0; color: var(--text1); font-family: var(--font-display); line-height: 1.2;">Daily Pedometer</h3>
+                <span style="font-size: 0.68rem; color: var(--text3); font-weight: 600;">Real-time step sensor</span>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span id="pedometerHomeBadge" class="pedometer-badge connected" style="font-size: 0.72rem; padding: 3px 10px;">Active</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--text3)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="opacity: 0.6;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          </div>
+
+          <!-- Step Reading & Goal Hero -->
+          <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px;">
+            <div style="display: flex; align-items: baseline; gap: 6px;">
+              <span id="todaySteps" style="font-size: 1.85rem; font-weight: 900; font-family: var(--font-display); color: var(--text1); letter-spacing: -0.02em; line-height: 1;">0</span>
+              <span style="font-size: 0.82rem; color: var(--text3); font-weight: 600;">/ 10,000 steps</span>
+            </div>
+            <span id="stepsPct" style="font-size: 0.76rem; font-weight: 800; color: var(--neon); background: rgba(0, 255, 136, 0.12); border: 1px solid rgba(0, 255, 136, 0.25); padding: 2px 8px; border-radius: 99px;">0%</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div style="background: rgba(15, 23, 42, 0.06); height: 7px; border-radius: 99px; overflow: hidden; margin-bottom: 12px; width: 100%;">
+            <div id="stepsProgressBar" style="background: linear-gradient(90deg, #00ff88, #00d4aa); width: 0%; height: 100%; border-radius: 99px; transition: width 0.4s ease;"></div>
+          </div>
+
+          <!-- Two-Column Metrics: Burned & Distance -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
+            <div style="display: flex; align-items: center; gap: 8px; background: rgba(249, 115, 22, 0.05); padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(249, 115, 22, 0.15);">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#f97316" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon">
+                <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+              </svg>
+              <div>
+                <div style="font-size: 0.65rem; color: var(--text3); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;">Burned</div>
+                <div id="todayBurned" style="font-size: 0.88rem; font-weight: 800; color: #f97316; font-family: var(--font-display);">0 kcal</div>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px; background: rgba(59, 130, 246, 0.05); padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(59, 130, 246, 0.15);">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#3b82f6" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" class="svg-icon">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <div>
+                <div style="font-size: 0.65rem; color: var(--text3); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;">Distance</div>
+                <div id="todayDistanceHome" style="font-size: 0.88rem; font-weight: 800; color: #3b82f6; font-family: var(--font-display);">0.00 km</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="var(--text3)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="search-icon svg-icon" style="position: absolute; left: 16px; top: 13px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="searchInput" class="search-input" placeholder="Search South Indian foods…" autocomplete="off" />
+          <button class="search-clear hidden" id="searchClear" aria-label="Clear">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <!-- Search Results -->
+        <div id="searchResults" class="search-results hidden"></div>
+
+        <!-- Scan CTA -->
+        <div class="scan-cta glass-card" id="scanCta">
+          <div class="scan-cta-left">
+            <p class="scan-cta-title">AI Food Scanner</p>
+            <p class="scan-cta-sub" id="scanCtaSub">Point camera at your plate</p>
+          </div>
+          <button class="scan-cta-btn" onclick="navigateTo('scan')">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          </button>
+        </div>
+
+        <!-- Recent Searches -->
+        <div class="section">
+          <div class="section-header">
+            <h3 class="section-title">Recent</h3>
+            <button class="section-link" id="clearRecent">Clear all</button>
+          </div>
+          <div id="recentList" class="recent-list">
+            <div class="empty-recent">
+              <svg viewBox="0 0 24 24" width="36" height="36" stroke="var(--text3)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="empty-icon svg-icon" style="display: block; margin: 0 auto 8px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <p>No recent searches</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:90px"></div>
+
+        <!-- Floating Action Button for AI Chat -->
+        <button class="fab-chat-btn" onclick="toggleChatDrawer(event)" aria-label="Open MacroTracker AI">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- SCAN SCREEN -->
+    <div id="screen-scan" class="screen">
+      <div class="scan-screen-inner">
+        <div class="scan-header">
+          <button class="back-btn" onclick="navigateTo('home')">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <div class="scan-title-wrap" style="text-align: center;">
+            <h2 class="scan-title" id="scanMainTitle">AI Scanner</h2>
+            <p class="scan-limit-text" id="scanLimitBadge" style="font-size: 0.75rem; color: var(--text2); margin-top: 2px; font-weight: 500; font-family: var(--font-body);"></p>
+          </div>
+          <button class="flash-btn" id="flashBtn">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          </button>
+        </div>
+
+        <!-- Segmented Dual Scan Mode Toggle: Plate Vision vs Food Lab -->
+        <div class="scan-segment-control" id="scanSegmentControl">
+          <button type="button" id="btnModePlate" class="scan-segment-btn mode-plate active" onclick="setScanMode('plate')">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.2" fill="none"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <span>Plate Vision</span>
+          </button>
+          <button type="button" id="btnModeFoodLab" class="scan-segment-btn mode-foodlab" onclick="setScanMode('foodlab')">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            <span>Food Lab & Labels</span>
+          </button>
+        </div>
+        <!-- Scanner Mode Controls -->
+        <div class="cam-accuracy-toolbar" id="camAccuracyToolbar">
+          <button type="button" class="cam-tool-btn" id="btnToggleDualAngle" title="3D Dual-Angle Volumetric Scan (Top + 45°)">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+            <span id="dualAngleBtnLabel">3D Mode: Off</span>
+          </button>
+        </div>
+
+        <div class="camera-frame" id="cameraFrame">
+          <div class="cam-corner tl"></div>
+          <div class="cam-corner tr"></div>
+          <div class="cam-corner bl"></div>
+          <div class="cam-corner br"></div>
+          <div class="cam-scan-line" id="scanLine"></div>
+          <!-- AR Bounding Box Container -->
+          <div id="arOverlayContainer" style="position: absolute; inset: 0; pointer-events: none; z-index: 10;"></div>
+          <!-- Active Preference Badge -->
+          <div class="cam-prefs-badge" id="camPrefsBadge"></div>
+
+          <!-- 3D Dual-Angle Step Banner & Thumbnail -->
+          <div id="dualAngleBadge" class="dual-angle-badge hidden">
+            <span id="dualAngleStepText">Step 1: Top-down plate view</span>
+          </div>
+          <div id="dualAngleThumbWrap" class="dual-angle-thumb-wrap hidden">
+            <img id="dualAngleThumbImg" class="dual-angle-thumb-img" alt="Shot 1 Preview" />
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <span class="dual-angle-thumb-tag">Shot 1 (Top) ✓</span>
+              <span style="font-size:0.65rem; color:var(--text3);">Tilt 45° for Shot 2</span>
+            </div>
+            <button type="button" class="dual-angle-thumb-reset" id="btnResetDualAngle" title="Retake Shot 1">×</button>
+          </div>
+
+          <div class="cam-placeholder" id="camPlaceholder">
+            <div class="cam-logo-wrap" style="width: 140px; height: 140px; border-radius: 28px; overflow: hidden; margin-bottom: 16px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); border: 1px solid var(--border);">
+              <img src="logo.jpg" alt="MacroTracker Logo" style="width: 100%; height: 100%; object-fit: cover;" />
+            </div>
+            <p class="cam-hint" style="font-weight: 600; color: var(--text2);">Point at your food to scan</p>
+          </div>
+          <div class="cam-ai-label hidden" id="camAiLabel">
+            <span class="ai-dot-anim"></span>
+            <span id="camAiText">Analyzing…</span>
+          </div>
+          <input type="file" accept="image/*" capture="environment" id="cameraInput" class="cam-file-input" />
+          <video id="cameraVideo" class="cam-preview hidden" autoplay playsinline muted></video>
+          <img id="cameraPreview" class="cam-preview hidden" alt="Food preview" />
+          <canvas id="cameraCanvas" class="hidden"></canvas>
+        </div>
+
+        <div class="scan-actions">
+          <button class="scan-gallery-btn" id="galleryBtn">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          </button>
+          <button class="scan-main-btn" id="scanMainBtn">
+            <div class="scan-btn-ring"></div>
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+          </button>
+          <button class="scan-gallery-btn" id="scanSettingsBtn" title="Scan Preferences">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          </button>
+        </div>
+        <div class="scan-tips">
+          <p class="tip-text">Tap gallery to upload a food photo for AI analysis</p>
+        </div>
+      </div>
+    </div>
+
+        <!-- AI DIETITIAN & SMART MEAL PLANNER SCREEN -->
+    <div id="screen-diet" class="screen">
+      <div class="screen-inner">
+        <header class="page-header" style="display: flex; align-items: center; justify-content: space-between;">
+          <div>
+            <h2 class="page-title" style="display: flex; align-items: center; gap: 8px;">
+              <span>AI Dietitian</span>
+              <span style="font-size: 0.68rem; font-weight: 800; color: var(--neon); background: var(--neon-dim); border: 1px solid rgba(0,255,136,0.3); padding: 2px 7px; border-radius: 6px; letter-spacing: 0.05em;">SMART</span>
+            </h2>
+            <p class="page-sub">Personalized Indian nutrition intelligence</p>
+          </div>
+          <button type="button" class="cuisine-chip active" style="margin: 0; font-size: 0.72rem; padding: 5px 12px; border-radius: 10px; border: none; display: flex; align-items: center; gap: 5px;" onclick="refreshDietitianRecommendations()">
+            <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+            <span>Refresh</span>
+          </button>
+        </header>
+
+        <!-- Full-Day Indian Meal Plan Section -->
+        <div class="glass-card" style="margin-top: 14px; padding: 20px; margin-bottom: 20px; border-radius: 20px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div>
+              <div style="font-family: var(--font-display); font-size: 0.98rem; font-weight: 800; color: var(--text);">Daily Indian Meal Blueprint</div>
+              <div style="font-size: 0.72rem; color: var(--text3); margin-top: 2px;">Balanced 4-meal plan calibrated to your BMR</div>
+            </div>
+            <button type="button" class="cuisine-chip" onclick="generateAiCustomMealPlan()" style="margin: 0; padding: 6px 12px; font-size: 0.74rem; font-weight: 700; border-radius: 10px; background: rgba(0, 221, 255, 0.1); color: #00ddff; border: 1px solid rgba(0, 221, 255, 0.3); display: flex; align-items: center; gap: 4px; cursor: pointer;">
+              <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+              <span>AI Custom</span>
+            </button>
+          </div>
+
+          <!-- Meal Filter Pills -->
+          <div style="display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 14px; -webkit-overflow-scrolling: touch;">
+            <button type="button" class="cuisine-chip active" id="planFilterAll" onclick="filterMealPlan('all')">All</button>
+            <button type="button" class="cuisine-chip" id="planFilterFatLoss" onclick="filterMealPlan('fat_loss')">Fat Loss</button>
+            <button type="button" class="cuisine-chip" id="planFilterMuscle" onclick="filterMealPlan('muscle')">Muscle Gain</button>
+            <button type="button" class="cuisine-chip" id="planFilterVeg" onclick="filterMealPlan('veg')">Pure Veg</button>
+          </div>
+
+          <!-- 4-Meal Plan List -->
+          <div id="dailyMealPlanContainer" style="display: flex; flex-direction: column; gap: 10px;">
+            <!-- Dynamically populated in script.js -->
+          </div>
+        </div>
+
+        <!-- Smart Indian Food Swaps Matrix -->
+        <div class="glass-card" style="padding: 20px; margin-bottom: 24px; border-radius: 20px;">
+          <div style="margin-bottom: 14px;">
+            <div style="font-family: var(--font-display); font-size: 0.98rem; font-weight: 800; color: var(--text);">Smart Indian Food Swaps</div>
+            <div style="font-size: 0.72rem; color: var(--text3); margin-top: 2px;">Cut 200–350 kcal per meal without sacrificing taste</div>
+          </div>
+          <div id="foodSwapsContainer" style="display: flex; flex-direction: column; gap: 10px;">
+            <!-- Dynamically populated in script.js -->
+          </div>
+        </div>
+
+        <div style="height:90px"></div>
+      </div>
+    </div>
+
+
+
+    <!-- REPORT SCREEN -->
+    <div id="screen-history" class="screen">
+      <div class="screen-inner">
+        <header class="page-header">
+          <h2 class="page-title">Weekly Report</h2>
+          <p class="page-sub">Your weekly nutrition insights</p>
+        </header>
+        <!-- CLINICAL HEALTH AUDIT EXPORT CARD -->
+        <div class="glass-card clinical-export-banner" style="margin-top: 14px; margin-bottom: 20px; padding: 16px 18px; border-radius: 20px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 16px rgba(0,0,0,0.2);">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 42px; height: 42px; border-radius: 12px; background: var(--neon-dim); display: flex; align-items: center; justify-content: center; color: var(--neon); border: 1px solid var(--border2); flex-shrink: 0;">
+              <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
+            <div>
+              <div style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; color: var(--text);">Clinical Health Audit</div>
+              <div style="font-size: 0.72rem; color: var(--text3); margin-top: 2px;">Export complete biometric & dietitian PDF report</div>
+            </div>
+          </div>
+          <button type="button" class="cuisine-chip" onclick="openClinicalReportModal()" style="margin: 0; padding: 8px 14px; font-size: 0.78rem; font-weight: 700; border-radius: 10px; background: var(--neon-dim); color: var(--neon); border: 1px solid var(--border2); cursor: pointer; display: flex; align-items: center; gap: 6px; flex-shrink: 0;">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Export PDF
+          </button>
+        </div>
+        
+        <!-- Integrated Weight Tracker & Body Journey -->
+        <div class="glass-card" style="padding: 18px 20px; margin-top: 14px; margin-bottom: 20px; border-radius: 20px; border: 1px solid var(--border);">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <svg viewBox="0 0 24 24" width="18" height="18" stroke="var(--neon)" stroke-width="2.2" fill="none"><rect x="3" y="3" width="18" height="18" rx="4"></rect><rect x="8" y="6" width="8" height="4" rx="1"></rect><path d="M6 14h12"></path><path d="M6 17h12"></path></svg>
+              <span style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; color: var(--text);">Weight & Body Journey</span>
+            </div>
+            <span id="weightScreenGoalBadge" style="font-size: 0.72rem; font-weight: 600; color: var(--neon); background: var(--neon-dim); padding: 3px 10px; border-radius: 99px;"></span>
+          </div>
+
+          <!-- Log Weight Input -->
+          <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 14px; width: 100%;">
+            <input type="number" id="weightScreenLogInput" class="goal-input" style="flex: 1; min-width: 0; text-align: left; padding: 10px 14px; font-size: 0.92rem; height: 42px; box-sizing: border-box; border-radius: 12px;" placeholder="Log today's weight (kg)..." min="20" max="300" step="any" />
+            <button class="add-log-btn" onclick="logWeightFromWeightScreen()" style="margin: 0; width: auto !important; flex-shrink: 0; padding: 0 18px; border-radius: 12px; font-weight: 700; font-size: 0.84rem; height: 42px; border: none; white-space: nowrap; display: flex; align-items: center; justify-content: center;">Log Weight</button>
+          </div>
+
+          <!-- Weight Stats 3-Column Grid -->
+          <div id="weightScreenStats" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 14px;">
+            <!-- Dynamically populated in script.js -->
+          </div>
+
+          <!-- Weight Progress Chart -->
+          <div id="weightScreenChartContainer" style="width: 100%; min-height: 120px; background: rgba(0,0,0,0.1); border-radius: 12px; padding: 10px; box-sizing: border-box;">
+            <p style="text-align: center; font-size: 0.8rem; color: var(--text3); padding: 20px 0;">Log at least 2 weights to see your chart</p>
+          </div>
+
+          <!-- Weight History Accordion / List -->
+          <div style="margin-top: 14px; border-top: 1px dashed var(--border); padding-top: 10px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--text2);">Weight Logs</span>
+              <span id="weightScreenEntryCount" style="font-size: 0.72rem; color: var(--text3);"></span>
+            </div>
+            <div id="weightScreenHistoryList">
+              <p style="text-align: center; font-size: 0.78rem; color: var(--text3); padding: 10px 0;">No weight entries yet</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="reportContent" class="report-content-container">
+          <!-- Dynamically populated in script.js (contains stats, SVG charts, and detailed history log) -->
+        </div>
+
+        <!-- Weekly Social Share Story Card Container -->
+        <div style="margin-top: 24px; margin-bottom: 16px; text-align: center;">
+          <div style="font-size: 0.8rem; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Weekly Nutrition Story</div>
+          <div id="profileShareCardContainer" style="margin-top: 12px; margin-bottom: 24px; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%;"></div>
+        </div>
+        <div style="height:90px"></div>
+      </div>
+    </div>
+
+    <!-- PROFILE SCREEN -->
+    <div id="screen-profile" class="screen">
+      <div class="screen-inner">
+        <header class="page-header">
+          <h2 class="page-title">Profile</h2>
+          <p class="page-sub">Your personal metrics & fitness blueprint</p>
+        </header>
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar">
+            <svg viewBox="0 0 24 24" width="36" height="36" stroke="var(--neon)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <h3 class="profile-name" id="profileName">Profile</h3>
+          <div id="profileBmiBadge" class="bmi-pill-display" style="margin-top: 4px;">BMI: -- · Normal</div>
+        </div>
+        <div class="profile-goal glass-card" style="display:flex; flex-direction:column; gap:16px; padding:20px;">
+          <h3 style="font-family:var(--font-display); font-size:1.05rem; font-weight:800; color:var(--text); margin-bottom:2px; display:flex; align-items:center; gap:8px;">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="var(--neon)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+            Personal Health Profile
+          </h3>
+          
+          <!-- Name Group -->
+          <div class="profile-form-group">
+            <label class="profile-form-label">Display Name</label>
+            <input type="text" id="userNameInput" class="profile-form-input" placeholder="Your Name" autocomplete="off" />
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; width:100%;">
+            <!-- Gender Group -->
+            <div class="profile-form-group">
+              <label class="profile-form-label">Biological Sex</label>
+              <button type="button" class="profile-select-custom-btn" id="profileGenderSelectTrigger" onclick="openAppPicker('profileGenderSelect', 'Biological Sex')">
+                <span class="custom-select-label" id="profileGenderSelectText">Male</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--text3)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="custom-select-arrow"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <select id="profileGenderSelect" class="profile-form-select" style="display:none;" aria-hidden="true" tabindex="-1">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <!-- Age Group -->
+            <div class="profile-form-group">
+              <label class="profile-form-label">Age (years)</label>
+              <input type="number" id="profileAgeInput" class="profile-form-input" placeholder="25" min="12" max="110" />
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; width:100%;">
+            <!-- Height Group -->
+            <div class="profile-form-group">
+              <label class="profile-form-label">Height</label>
+              <div class="profile-input-unit-wrapper">
+                <input type="number" id="profileHeightInput" class="profile-form-input" placeholder="170" min="50" max="250" />
+                <span class="profile-input-unit">cm</span>
+              </div>
+            </div>
+
+            <!-- Weight Group -->
+            <div class="profile-form-group">
+              <label class="profile-form-label">Current Weight</label>
+              <div class="profile-input-unit-wrapper">
+                <input type="number" id="profileWeightInput" class="profile-form-input" placeholder="70" min="20" max="300" step="any" />
+                <span class="profile-input-unit">kg</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; width:100%;">
+            <!-- Fitness Goal Group -->
+            <div class="profile-form-group">
+              <label class="profile-form-label">Fitness Goal</label>
+              <button type="button" class="profile-select-custom-btn" id="profileGoalSelectTrigger" onclick="openAppPicker('profileGoalSelect', 'Fitness Goal')">
+                <span class="custom-select-label" id="profileGoalSelectText">Maintenance</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--text3)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="custom-select-arrow"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <select id="profileGoalSelect" class="profile-form-select" onchange="handleProfileGoalChange()" style="display:none;" aria-hidden="true" tabindex="-1">
+                <option value="loss">Weight Loss</option>
+                <option value="maintain">Maintenance</option>
+                <option value="gain">Weight / Muscle Gain</option>
+              </select>
+            </div>
+
+            <!-- Target Weight Group -->
+            <div id="targetWeightGroup" class="profile-form-group">
+              <label class="profile-form-label">Target Weight</label>
+              <div class="profile-input-unit-wrapper">
+                <input type="number" id="profileTargetWeightInput" class="profile-form-input" placeholder="65" min="20" max="300" step="any" />
+                <span class="profile-input-unit">kg</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Activity Level Group -->
+          <div class="profile-form-group">
+            <label class="profile-form-label">Activity Level</label>
+            <button type="button" class="profile-select-custom-btn" id="profileActivitySelectTrigger" onclick="openAppPicker('profileActivitySelect', 'Activity Level')">
+              <span class="custom-select-label" id="profileActivitySelectText">Moderately Active (3-5 workouts/wk)</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--text3)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="custom-select-arrow"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <select id="profileActivitySelect" class="profile-form-select" style="display:none;" aria-hidden="true" tabindex="-1">
+              <option value="sedentary">Sedentary (Desk job)</option>
+              <option value="light">Light (1-3 workouts/wk)</option>
+              <option value="moderate" selected>Moderately Active (3-5 workouts/wk)</option>
+              <option value="very">Very Active (6-7 workouts/wk)</option>
+              <option value="extra">Athlete (Heavy training)</option>
+            </select>
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; width:100%;">
+            <!-- Daily Calorie Goal Group -->
+            <div class="profile-form-group">
+              <label class="profile-form-label">Daily Calorie Target</label>
+              <div class="profile-input-unit-wrapper">
+                <input type="number" id="calGoalInput" class="profile-form-input" placeholder="2000" min="500" max="10000" />
+                <span class="profile-input-unit">kcal</span>
+              </div>
+            </div>
+
+            <!-- Daily Water Goal Group -->
+            <div class="profile-form-group">
+              <label class="profile-form-label">Daily Water Target</label>
+              <div class="profile-input-unit-wrapper">
+                <input type="number" id="profileWaterGoalInput" class="profile-form-input" placeholder="2.5" min="1" max="10" step="0.1" />
+                <span class="profile-input-unit">L</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recalculate Science Targets Button -->
+          <button type="button" class="btn-recalculate-science" onclick="recalculateProfileScienceTargets()">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>Recalculate Science Targets (Mifflin-St Jeor)</span>
+          </button>
+
+          <button class="save-goal-btn" id="saveGoalBtn" style="margin-top:6px;">Save Settings</button>
+        </div>
+        <div class="profile-menu">
+          <div class="menu-item glass-card" id="pedometerMenuItem" onclick="openPedometerModal()" style="margin-bottom: 12px; cursor: pointer;">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--neon)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="menu-ico svg-icon">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+            </svg>
+            <div class="menu-text">
+              <p class="menu-title">Built-in Pedometer</p>
+              <p class="menu-sub" id="pedometerMenuSub">Live step counter & background tracking</p>
+            </div>
+            <span id="pedometerStatusBadge" class="pedometer-badge connected">Active</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--text3)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="menu-arrow svg-icon"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+
+          <div class="menu-item glass-card" id="macroGoalsMenuItem">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--neon)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="menu-ico svg-icon"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+            <div class="menu-text">
+              <p class="menu-title">Macro Goals</p>
+              <p class="menu-sub">Customize your targets</p>
+            </div>
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--text3)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="menu-arrow svg-icon"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+
+          <div class="menu-item glass-card" id="googleAuthMenuItem" style="border: 1px dashed rgba(255, 42, 75, 0.15); margin-bottom: 12px;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" class="menu-ico svg-icon" style="color: var(--neon);">
+              <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+            </svg>
+            <div class="menu-text">
+              <p class="menu-title" id="googleAuthTitle">Sign in with Google</p>
+              <p class="menu-sub" id="googleAuthSub">Sync profile securely</p>
+            </div>
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--text3)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="menu-arrow svg-icon"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+
+          <div class="menu-item glass-card" id="updateAppMenuItem" style="border: 1px solid rgba(255, 42, 75, 0.15); margin-bottom: 12px; cursor: pointer;">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="var(--neon)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="menu-ico svg-icon"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <div class="menu-text">
+              <p class="menu-title">Check for Updates</p>
+              <p class="menu-sub" id="appVersionSub">v3.1.9 • Tap to check</p>
+            </div>
+            <span id="updateBadge" style="display:none; background:var(--neon); color:#fff; font-size:0.65rem; font-weight:700; padding:2px 8px; border-radius:10px; margin-right:6px;">UPDATE</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--text3)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="menu-arrow svg-icon"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+
+          <div class="menu-item glass-card" id="deleteAccountMenuItem" style="border: 1px dashed rgba(239, 68, 68, 0.35); margin-bottom: 12px; display: none;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="menu-ico svg-icon">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              <line x1="10" y1="11" x2="10" y2="17"></line>
+              <line x1="14" y1="11" x2="14" y2="17"></line>
+            </svg>
+            <div class="menu-text">
+              <p class="menu-title" style="color: #ef4444; font-weight: 700;">Delete Account</p>
+              <p class="menu-sub" style="color: rgba(239, 68, 68, 0.75);">Wipe cloud & local data forever</p>
+            </div>
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="#ef4444" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="menu-arrow svg-icon"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </div>
+        <div class="profile-brand-footer" style="text-align:center; margin-top:24px; padding-bottom:8px; font-family:var(--font-display); font-size:0.75rem; color:var(--text3); letter-spacing:2px; font-weight:700;">
+          DEVELOPED BY <span style="color:var(--neon)">DV STUDIOS</span>
+        </div>
+        <div style="height:90px"></div>
+      </div>
+    </div>
+
+    <!-- FOOD DETAIL MODAL -->
+    <div id="foodModal" class="modal-backdrop hidden">
+      <div class="modal-sheet" id="modalSheet" style="max-height:85vh; display:flex; flex-direction:column;">
+        <div class="modal-handle"></div>
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-food-name" id="modalFoodName">—</h2>
+            <p class="modal-food-desc" id="modalFoodDesc">—</p>
+          </div>
+          <button class="modal-close" onclick="closeModal()">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        
+        <div style="flex:1; overflow-y:auto; padding-right:4px;">
+          <!-- SINGLE FOOD INTERFACE -->
+          <div id="singleFoodContainer">
+            <div class="modal-cal-hero">
+              <div class="cal-hero-ring-wrap">
+                <svg class="cal-hero-ring" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="52" stroke="#1a1a2e" stroke-width="8" fill="none"/>
+                  <circle cx="60" cy="60" r="52" stroke="url(#heroGrad)" stroke-width="8" fill="none"
+                    stroke-dasharray="326.7" stroke-dashoffset="326.7" stroke-linecap="round"
+                    id="heroRingCircle" transform="rotate(-90 60 60)"/>
+                  <defs>
+                    <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ff2a4b"/>
+                      <stop offset="100%" stop-color="#e2e8f0"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <div class="cal-hero-text">
+                  <span class="cal-hero-num" id="modalCalNum">0</span>
+                  <span class="cal-hero-unit">kcal</span>
+                </div>
+              </div>
+            </div>
+            <div class="macro-bars-wrap">
+              <div class="macro-bar-row">
+                <div class="macro-bar-label-row">
+                  <span class="macro-bar-name">Protein</span>
+                  <span class="macro-bar-val" id="modalProtein">0g</span>
+                </div>
+                <div class="macro-bar-track"><div class="macro-bar-fill" id="proteinBar" style="background:#00ff88;width:0%"></div></div>
+              </div>
+              <div class="macro-bar-row">
+                <div class="macro-bar-label-row">
+                  <span class="macro-bar-name">Carbs</span>
+                  <span class="macro-bar-val" id="modalCarbs">0g</span>
+                </div>
+                <div class="macro-bar-track"><div class="macro-bar-fill" id="carbsBar" style="background:#00ccff;width:0%"></div></div>
+              </div>
+              <div class="macro-bar-row">
+                <div class="macro-bar-label-row">
+                  <span class="macro-bar-name">Fat</span>
+                  <span class="macro-bar-val" id="modalFat">0g</span>
+                </div>
+                <div class="macro-bar-track"><div class="macro-bar-fill" id="fatBar" style="background:#ea580c;width:0%"></div></div>
+              </div>
+            </div>
+            <!-- 1-Tap Smart Disambiguation & Clarification Section -->
+            <div id="clarificationSection" class="clarification-section hidden">
+              <div class="clarification-header">
+                <span class="clarification-title" style="display:inline-flex; align-items:center; gap:6px;">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="color:var(--neon);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                  Smart Clarification
+                </span>
+                <span class="clarification-sub">1-Tap Precision Tuning</span>
+              </div>
+              <div id="clarificationChips" class="clarification-chips"></div>
+            </div>
+
+            <!-- SMART MEAL REBALANCER (REAL-TIME MACRO OPTIMIZER) -->
+            <div id="mealRebalancerSection" class="clarification-section" style="margin-top: 14px; margin-bottom: 16px;">
+              <div class="clarification-header">
+                <span class="clarification-title" style="display:inline-flex; align-items:center; gap:6px;">
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="color:#00e5ff;"><path d="M18 20V10"></path><path d="M12 20V4"></path><path d="M6 20v-6"></path></svg>
+                  Meal Rebalancer
+                </span>
+                <span class="clarification-sub" id="rebalancerStatusSub">Macro Optimization</span>
+              </div>
+              <div id="rebalancerAdviceBox" style="padding: 10px 12px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--border); font-size: 0.78rem; color: var(--text2); line-height: 1.45; margin-bottom: 8px;">
+                Analyzing meal balance...
+              </div>
+              <div id="rebalancerChips" class="clarification-chips" style="margin-top: 6px;"></div>
+            </div>
+            <div class="qty-section">
+              <p class="qty-label">Quantity</p>
+              <div class="qty-controls">
+                <button class="qty-btn" id="qtyMinus">−</button>
+                <div class="qty-display" style="display:flex; align-items:center; justify-content:center;">
+                  <input type="number" id="qtyInputVal" class="qty-input" value="150" min="1" step="any" style="width:70px; background:transparent; border:none; text-align:center; font-family:var(--font-display); font-size:1.3rem; font-weight:800; color:var(--text1); padding:0; outline:none; margin-right:4px;" />
+                  <button type="button" class="qty-unit-btn" id="qtyUnitSelectBtn" onclick="openAppPicker('qtyUnitSelect', 'Select Unit')" aria-label="Select Unit">
+                    <span id="qtyUnitSelectText">g</span>
+                    <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                  </button>
+                  <select id="qtyUnitSelect" class="qty-unit-select" style="display:none;" tabindex="-1" aria-hidden="true">
+                    <option value="g" selected>g</option>
+                    <option value="ml">ml</option>
+                  </select>
+                </div>
+                <button class="qty-btn" id="qtyPlus">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- MULTI-FOOD INTERFACE -->
+          <div id="multiFoodContainer" class="hidden" style="display:flex; flex-direction:column; gap:16px; margin:12px 0 20px 0;">
+            <!-- Dynamically populated plate layout -->
+          </div>
+        </div>
+
+        <button class="add-log-btn" id="addLogBtn" style="margin-top:16px;">
+          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="margin-right: 6px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          Add to Today's Log
+        </button>
+        <div style="height:12px"></div>
+      </div>
+    </div>
+
+    <!-- DATABASE MODAL -->
+    <div id="dbModal" class="modal-backdrop hidden">
+      <div class="modal-sheet" id="dbModalSheet">
+        <div class="modal-handle"></div>
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-food-name">Food Database</h2>
+            <p class="modal-food-desc" id="dbModalSub">0 foods scanned</p>
+          </div>
+          <button class="modal-close" onclick="closeDbModal()">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div class="search-wrap" style="margin: 8px 0 16px 0;">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="var(--text3)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="search-icon svg-icon" style="position: absolute; left: 16px; top: 13px;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="dbSearchInput" class="search-input" placeholder="Search your scanned foods…" autocomplete="off" />
+        </div>
+        <div class="db-food-list" id="dbFoodList" style="display:flex; flex-direction:column; gap:10px; max-height:48vh; overflow-y:auto; padding-bottom:30px;">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+    </div>
+
+    <!-- MACRO GOALS MODAL -->
+    <div id="macroGoalsModal" class="modal-backdrop hidden">
+      <div class="modal-sheet" id="macroGoalsSheet">
+        <div class="modal-handle"></div>
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-food-name">Customize Macro Goals</h2>
+            <p class="modal-food-desc">Adjust your target daily calorie & macro balance</p>
+          </div>
+          <button class="modal-close" onclick="closeMacroGoalsModal()">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div class="goal-modal-body" style="display:flex; flex-direction:column; gap:20px; padding-bottom:30px;">
+          <!-- Tab Selector -->
+          <div class="goal-type-selector" style="display:flex; background:var(--bg3); border-radius:12px; padding:4px; border:1px solid var(--border);">
+            <button id="btnGoalAuto" class="active" style="flex:1; border:none; background:var(--bg2); padding:10px; border-radius:8px; font-family:var(--font-body); font-weight:700; font-size:0.85rem; cursor:pointer; color:var(--neon); box-shadow:var(--neon-glow); transition:all 0.2s ease;">Auto Split (Goal %)</button>
+            <button id="btnGoalManual" style="flex:1; border:none; background:transparent; padding:10px; border-radius:8px; font-family:var(--font-body); font-weight:600; font-size:0.85rem; cursor:pointer; color:var(--text3); transition:all 0.2s ease;">Manual Targets (Grams)</button>
+          </div>
+
+          <!-- AUTO GOAL INTERFACE -->
+          <div id="autoGoalContainer" style="display:flex; flex-direction:column; gap:20px;">
+            <div class="glass-card" style="padding:16px;">
+              <label style="font-size:0.82rem; color:var(--text2); display:block; margin-bottom:8px;">Daily Calorie Goal</label>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <input type="number" id="modalCalGoalInput" class="goal-input" style="width:100%; text-align:left; padding:12px; font-family:var(--font-display); font-size:1.1rem; font-weight:800;" min="500" max="10000" />
+                <span class="goal-unit" style="font-family:var(--font-display); font-weight:700;">kcal</span>
+              </div>
+            </div>
+            <div class="glass-card" style="padding:16px; display:flex; flex-direction:column; gap:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:0.88rem; font-weight:600;">Macro Splits (Total: <span id="macroTotalPct">100</span>%)</span>
+                <span id="macroStatusText" style="font-size:0.78rem; color:var(--neon); font-weight:700;">Balanced ✓</span>
+              </div>
+              
+              <div class="macro-slider-group">
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.82rem;">
+                  <span style="color:#00ff88; font-weight:600;">Protein</span>
+                  <span style="font-family:var(--font-display)"><span id="proteinPctVal">25</span>% (<span id="proteinGramVal">125</span>g)</span>
+                </div>
+                <input type="range" id="proteinRange" min="10" max="60" step="5" value="25" style="width:100%; accent-color:#00ff88;" />
+              </div>
+              
+              <div class="macro-slider-group">
+                <div style="display:flex; justify-content:space-between; margin-bottom:6px; font-size:0.82rem;">
+                  <span style="color:#00ccff; font-weight:600;">Carbohydrates</span>
+                  <span style="font-family:var(--font-display)"><span id="carbsPctVal">50</span>% (<span id="carbsGramVal">250</span>g)</span>
+                </div>
+                <input type="range" id="carbsRange" min="15" max="75" step="5" value="50" style="width:100%; accent-color:#00ccff;" />
+              </div>
+              
+              <div class="macro-slider-group">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.82rem;">
+                  <span style="color:#ea580c; font-weight:600;">Fat</span>
+                  <span style="font-family:var(--font-display)"><span id="fatPctVal">25</span>% (<span id="fatGramVal">56</span>g)</span>
+                </div>
+                <input type="range" id="fatRange" min="10" max="50" step="5" value="25" style="width:100%; accent-color:#ea580c;" />
+              </div>
+            </div>
+          </div>
+
+                    <!-- MANUAL GOAL INTERFACE -->
+          <div id="manualGoalContainer" class="hidden" style="display:flex; flex-direction:column; gap:20px;">
+            <div class="glass-card" style="padding:16px; display:flex; flex-direction:column; gap:16px;">
+              <span style="font-size:0.88rem; font-weight:600;">Custom Gram Targets</span>
+              
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.82rem;">
+                  <span style="color:#00ff88; font-weight:600;">Protein Target</span>
+                  <span style="font-family:var(--font-display); font-weight:700;">grams (g)</span>
+                </div>
+                <input type="number" id="manualProteinInput" class="goal-input" style="width:100%; text-align:left; padding:12px; font-family:var(--font-display); font-size:1.1rem; font-weight:800;" value="125" min="1" max="1000" />
+              </div>
+              
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.82rem;">
+                  <span style="color:#00ccff; font-weight:600;">Carbohydrates Target</span>
+                  <span style="font-family:var(--font-display); font-weight:700;">grams (g)</span>
+                </div>
+                <input type="number" id="manualCarbsInput" class="goal-input" style="width:100%; text-align:left; padding:12px; font-family:var(--font-display); font-size:1.1rem; font-weight:800;" value="250" min="1" max="1000" />
+              </div>
+              
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; justify-content:space-between; font-size:0.82rem;">
+                  <span style="color:#ea580c; font-weight:600;">Fat Target</span>
+                  <span style="font-family:var(--font-display); font-weight:700;">grams (g)</span>
+                </div>
+                <input type="number" id="manualFatInput" class="goal-input" style="width:100%; text-align:left; padding:12px; font-family:var(--font-display); font-size:1.1rem; font-weight:800;" value="56" min="1" max="1000" />
+              </div>
+            </div>
+            
+            <div class="glass-card" style="padding:16px;">
+              <label style="font-size:0.82rem; color:var(--text2); display:block; margin-bottom:8px;">Daily Calorie Goal</label>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <input type="number" id="manualCalCalcVal" class="goal-input" style="width:100%; text-align:left; padding:12px; font-family:var(--font-display); font-size:1.1rem; font-weight:800;" min="500" max="10000" />
+                <span class="goal-unit" style="font-family:var(--font-display); font-weight:700;">kcal</span>
+              </div>
+              <span style="font-size:0.7rem; color:var(--text3); display:block; margin-top:6px; text-align:left;">Auto-calculated from macros: (P * 4) + (C * 4) + (F * 9) (fully customizable)</span>
+            </div>
+          </div>
+
+          <button class="add-log-btn" id="saveMacroGoalsBtn">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon" style="margin-right: 6px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            Save Macro Goals
+          </button>
+        </div>
+      </div>
+    </div>
+
+<!-- CUSTOM CONFIRM MODAL -->
+    <div id="confirmModal" class="modal-backdrop hidden">
+      <div class="modal-sheet" id="confirmSheet" style="max-height:85vh; display:flex; flex-direction:column; padding: 24px; border-radius: 24px; margin: auto; max-width: 400px; width: 90%;">
+        <div class="modal-header" style="flex-direction:column; align-items:center; text-align:center; padding-bottom:10px; margin-bottom: 12px;">
+          <div style="display:flex; justify-content:center; margin-bottom:8px;" id="confirmIcon"><svg viewBox="0 0 24 24" width="40" height="40" stroke="#f59e0b" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg></div>
+          <h2 id="confirmTitle" style="font-size:1.3rem; font-weight:800; color:var(--text);">Confirm Action</h2>
+          <p id="confirmMessage" style="margin-top:8px; font-size:0.82rem; line-height:1.45; color:var(--text3);"></p>
+        </div>
+        <div style="display:flex; gap:12px; margin-top:8px;">
+          <button class="cuisine-chip" id="confirmCancelBtn" style="flex:1; margin:0; padding:12px; border-radius:12px; font-weight:700; font-size:0.85rem; height:auto; border:1px solid var(--border); background:var(--bg3); color:var(--text2);">Cancel</button>
+          <button class="add-log-btn" id="confirmOkBtn" style="flex:1; margin:0; padding:12px; border-radius:12px; font-weight:700; font-size:0.85rem; height:auto; border:none; color:#07070d; background:linear-gradient(135deg, var(--neon), var(--neon2)); box-shadow:var(--neon-glow);">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav" id="bottomNav">
+      <button class="nav-item active" data-screen="home">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="nav-icon svg-icon" style="display: block; margin: 0 auto 3px;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        <span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" data-screen="diet">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="nav-icon svg-icon" style="display: block; margin: 0 auto 3px;">
+          <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path>
+          <path d="M7 2v20"></path>
+          <path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path>
+        </svg>
+        <span class="nav-label">AI Diet</span>
+      </button>
+      <button class="nav-item nav-scan-special" data-screen="scan">
+        <div class="nav-scan-circle">
+          <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="nav-icon svg-icon" style="display: block; margin: 0;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        </div>
+        <span class="nav-label">Scan</span>
+      </button>
+      <button class="nav-item" data-screen="history">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="nav-icon svg-icon" style="display: block; margin: 0 auto 3px;"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <span class="nav-label">Report</span>
+      </button>
+      <button class="nav-item" data-screen="profile">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="nav-icon svg-icon" style="display: block; margin: 0 auto 3px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <span class="nav-label">Profile</span>
+      </button>
+    </nav>
+
+    <!-- AI CHAT COACH DRAWER -->
+    <div id="chatDrawer" class="chat-drawer hidden">
+      <div class="chat-drawer-overlay" onclick="closeChatDrawer()"></div>
+      <div class="chat-drawer-content glass-card">
+        <div class="chat-header" style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:12px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="chat-avatar" style="width: 32px; height: 32px; border-radius: 50%; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.05); display: flex; align-items: center; justify-content: center;"><img src="logo.jpg" alt="MacroTracker AI" style="width: 100%; height: 100%; object-fit: cover;" /></div>
+            <div>
+              <h3 style="font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; color: var(--text); margin: 0;">MacroTracker AI</h3>
+              <p style="font-size: 0.65rem; color: #10b981; font-weight: 600; margin: 0; display: flex; align-items: center; gap: 4px; line-height:1;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #10b981; display:inline-block;"></span>Online</p>
+            </div>
+          </div>
+          <button class="chat-close-btn" onclick="closeChatDrawer()" aria-label="Close chat" style="background:none; border:none; color:var(--text3); cursor:pointer; padding:4px;">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        
+        <!-- Chat message history -->
+        <div id="chatMessages" class="chat-messages" style="flex:1; overflow-y:auto; padding:8px 0; display:flex; flex-direction:column; gap:12px; max-height: 50vh;">
+          <!-- Dynamically populated -->
+        </div>
+
+        <!-- Typing Indicator -->
+        <div id="chatTypingIndicator" class="chat-typing-indicator hidden" style="display:flex; align-items:center; gap:8px; margin-top:8px;">
+          <div class="chat-avatar" style="width: 24px; height: 24px; border-radius: 50%; overflow: hidden; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;"><img src="logo.jpg" alt="MacroTracker AI" style="width: 100%; height: 100%; object-fit: cover;" /></div>
+          <div class="typing-bubble" style="background:var(--bg3); border:1px solid var(--border); padding:8px 14px; border-radius:16px; border-top-left-radius:2px; display:flex; align-items:center; gap:4px; height:18px;">
+            <span class="typing-dot" style="width:5px; height:5px; background:var(--text3); border-radius:50%; display:inline-block; animation: typingBounce 1.4s infinite both;"></span>
+            <span class="typing-dot" style="width:5px; height:5px; background:var(--text3); border-radius:50%; display:inline-block; animation: typingBounce 1.4s infinite both; animation-delay: 0.2s;"></span>
+            <span class="typing-dot" style="width:5px; height:5px; background:var(--text3); border-radius:50%; display:inline-block; animation: typingBounce 1.4s infinite both; animation-delay: 0.4s;"></span>
+          </div>
+        </div>
+
+        <!-- Quick suggestion chips -->
+        <div class="chat-suggestions-container" style="display:flex; gap:8px; overflow-x:auto; padding:8px 0; margin-top:8px; border-top:1px solid var(--border); scrollbar-width:none;">
+          <button class="chat-suggestion-chip" onclick="handleSuggestionClick('Assess my day')" style="background:var(--bg2); border:1px solid var(--border); border-radius:99px; padding:6px 12px; font-size:0.72rem; font-weight:600; color:var(--text2); cursor:pointer; white-space:nowrap;">Assess my day</button>
+          <button class="chat-suggestion-chip" onclick="handleSuggestionClick('Give me a quick workout')" style="background:var(--bg2); border:1px solid var(--border); border-radius:99px; padding:6px 12px; font-size:0.72rem; font-weight:600; color:var(--text2); cursor:pointer; white-space:nowrap;">Workout idea</button>
+          <button class="chat-suggestion-chip" onclick="handleSuggestionClick('High protein snack ideas')" style="background:var(--bg2); border:1px solid var(--border); border-radius:99px; padding:6px 12px; font-size:0.72rem; font-weight:600; color:var(--text2); cursor:pointer; white-space:nowrap;">Protein snacks</button>
+        </div>
+
+        <!-- Input footer -->
+        <div class="chat-footer" style="display:flex; align-items:center; gap:8px; margin-top:10px; border-top:1px solid var(--border); padding-top:10px;">
+          <input type="text" id="chatMessageInput" placeholder="Ask MacroTracker AI..." onkeypress="handleChatInputKeyPress(event)" style="flex:1; background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:10px 14px; font-size:0.85rem; color:var(--text); outline:none;" />
+          <button id="chatSendBtn" onclick="sendChatMessage()" style="background:var(--text); border:none; border-radius:12px; width:38px; height:38px; display:flex; align-items:center; justify-content:center; color:var(--bg2); cursor:pointer; transition:transform 0.1s ease;">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+<!-- ONBOARDING MODAL (MULTI-STEP REGISTRATION WIZARD) -->
+    <div id="onboardingModal" class="modal-backdrop login-gate-backdrop hidden">
+      <div class="modal-sheet onboarding-sheet">
+        <div class="onboarding-wizard">
+          
+          <!-- PROGRESS BAR (Steps 2 to 5) -->
+          <div id="onboardProgressContainer" class="hidden">
+            <div class="onboarding-progress-header">
+              <span class="onboarding-step-counter" id="onboardStepCounter">Step 1 of 4</span>
+              <span style="font-size:0.72rem; color:var(--text3); font-weight:600;" id="onboardStepCategory">Basics</span>
+            </div>
+            <div class="onboarding-progress-track">
+              <div class="onboarding-progress-bar" id="onboardProgressBar" style="width: 25%;"></div>
+            </div>
+          </div>
+
+          <!-- STEP 1: WELCOME & AUTH CHOICES -->
+          <div id="onboardStepWelcome" style="display:flex; flex-direction:column; gap:20px; text-align:center;">
+            <div class="onboarding-logo-wrap" style="width: 84px; height: 84px; border-radius: 24px; overflow: hidden; margin: 0 auto 4px; border: 1.5px solid var(--border); box-shadow: 0 10px 30px rgba(16, 185, 129, 0.15);">
+              <img src="logo.jpg" alt="MacroTracker Logo" style="width: 100%; height: 100%; object-fit: cover;" />
+            </div>
+            <div>
+              <h2 style="font-family: var(--font-display); font-size: 1.65rem; font-weight: 800; color: var(--text); line-height: 1.2; margin-bottom: 6px;">Welcome to <span style="color: var(--neon);">MacroTracker</span></h2>
+              <p style="font-size: 0.85rem; color: var(--text2); line-height: 1.45;">Smart Indian Nutrition & Visual Plate Intelligence</p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:12px; margin-top:8px;">
+              <button type="button" class="add-log-btn" onclick="startOnboardingWizard()" style="padding:14px; font-size:0.95rem; border-radius:14px;">
+                <span>Get Started (Create Profile)</span>
+              </button>
+              
+              <button class="google-auth-btn" id="btnGoogleLogin" style="box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05); font-family: var(--font-body); font-weight: 700; border-radius:14px;">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" class="svg-icon" style="margin-right: 10px;">
+                  <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                  <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                  <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
+                  <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+                </svg>
+                Continue with Google
+              </button>
+            </div>
+
+            <p style="font-size: 0.72rem; color: var(--text3); line-height: 1.4; margin-top: 4px;">
+              100% Private · Science-based calculations · Works offline
+            </p>
+          </div>
+
+          <!-- STEP 2: PERSONAL BASICS -->
+          <div id="onboardStepAbout" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+            <div>
+              <h3 class="onboarding-step-title">About You</h3>
+              <p class="onboarding-step-sub">Let's calculate your biological metabolic rate accurately.</p>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text2);">What should we call you?</label>
+              <input type="text" id="onboardNameInput" class="search-input" placeholder="Your Name or Nickname" style="padding:12px; font-size:0.95rem; border-radius:12px;" />
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text2);">Biological Sex</label>
+              <div class="gender-selector-wrap">
+                <button type="button" class="gender-btn selected" id="genderBtnMale" onclick="selectOnboardGender('male')">
+                  <span>Male</span>
+                </button>
+                <button type="button" class="gender-btn" id="genderBtnFemale" onclick="selectOnboardGender('female')">
+                  <span>Female</span>
+                </button>
+                <button type="button" class="gender-btn" id="genderBtnOther" onclick="selectOnboardGender('other')">
+                  <span>Other</span>
+                </button>
+              </div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text2);">Your Age</label>
+              <input type="number" id="onboardAgeInput" class="search-input" placeholder="e.g. 25" min="12" max="110" style="padding:12px; font-size:0.95rem; border-radius:12px;" value="25" />
+            </div>
+
+            <div class="onboarding-btn-row">
+              <button type="button" class="onboarding-back-btn" onclick="goToOnboardStep(1)">Back</button>
+              <button type="button" class="onboarding-next-btn" onclick="validateAndGoToStep(3)">
+                <span>Next: Body Metrics →</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 3: BODY METRICS & REAL-TIME BMI -->
+          <div id="onboardStepMetrics" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+            <div>
+              <h3 class="onboarding-step-title">Body Metrics</h3>
+              <p class="onboarding-step-sub">Enter your height & weight to calculate your baseline BMI.</p>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <label style="font-size:0.78rem; font-weight:700; color:var(--text2);">Height (cm)</label>
+                <input type="number" id="onboardHeightInput" class="search-input" placeholder="170" min="50" max="250" style="padding:12px; font-size:0.95rem; border-radius:12px;" oninput="updateOnboardBmiPreview()" />
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:6px;">
+                <label style="font-size:0.78rem; font-weight:700; color:var(--text2);">Weight (kg)</label>
+                <input type="number" id="onboardWeightInput" class="search-input" placeholder="70" min="20" max="300" step="any" style="padding:12px; font-size:0.95rem; border-radius:12px;" oninput="updateOnboardBmiPreview()" />
+              </div>
+            </div>
+
+            <!-- Live BMI Preview Card -->
+            <div class="bmi-live-card" id="onboardBmiCard">
+              <div>
+                <span style="font-size:0.72rem; color:var(--text3); font-weight:600; display:block;">Calculated BMI</span>
+                <span class="bmi-score" id="onboardBmiScore">22.5</span>
+              </div>
+              <span class="bmi-category-badge" id="onboardBmiBadge" style="background:#10b981;">Healthy Weight</span>
+            </div>
+
+            <div class="onboarding-btn-row">
+              <button type="button" class="onboarding-back-btn" onclick="goToOnboardStep(2)">Back</button>
+              <button type="button" class="onboarding-next-btn" onclick="validateAndGoToStep(4)">
+                <span>Next: Goals & Lifestyle →</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 4: GOALS & LIFESTYLE -->
+          <div id="onboardStepGoals" class="hidden" style="display:flex; flex-direction:column; gap:14px;">
+            <div>
+              <h3 class="onboarding-step-title">Goals & Lifestyle</h3>
+              <p class="onboarding-step-sub">Tailoring calorie & macro targets to your exact routine.</p>
+            </div>
+
+            <!-- Primary Goal Choice Cards -->
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text2);">Primary Fitness Goal</label>
+              <div class="onboarding-cards-grid" style="grid-template-columns: repeat(3, 1fr); gap:8px;">
+                <div class="onboarding-choice-card" id="goalCardLoss" onclick="selectOnboardGoal('loss')">
+                  <span class="onboarding-choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"></polyline><polyline points="17 18 23 18 23 12"></polyline></svg></span>
+                  <span class="onboarding-choice-title">Lose Weight</span>
+                  <span class="onboarding-choice-sub">Burn fat</span>
+                </div>
+                <div class="onboarding-choice-card selected" id="goalCardMaintain" onclick="selectOnboardGoal('maintain')">
+                  <span class="onboarding-choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></span>
+                  <span class="onboarding-choice-title">Maintain</span>
+                  <span class="onboarding-choice-sub">Stay healthy</span>
+                </div>
+                <div class="onboarding-choice-card" id="goalCardGain" onclick="selectOnboardGoal('gain')">
+                  <span class="onboarding-choice-icon"><svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg></span>
+                  <span class="onboarding-choice-title">Gain Muscle</span>
+                  <span class="onboarding-choice-sub">Build mass</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Target Weight (shown for loss or gain) -->
+            <div id="onboardTargetWeightWrap" class="hidden" style="display:flex; flex-direction:column; gap:6px;">
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text2);">Target Weight (kg)</label>
+              <input type="number" id="onboardTargetWeightInput" class="search-input" placeholder="e.g. 65" min="20" max="300" step="any" style="padding:12px; font-size:0.95rem; border-radius:12px;" />
+            </div>
+
+            <!-- Activity Level Cards -->
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <label style="font-size:0.78rem; font-weight:700; color:var(--text2);">Daily Activity Level</label>
+              <button type="button" class="profile-select-custom-btn" id="onboardActivitySelectTrigger" onclick="openAppPicker('onboardActivitySelect', 'Daily Activity Level')">
+                <span class="custom-select-label" id="onboardActivitySelectText">Moderately Active (3-5 days/wk)</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--text3)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="custom-select-arrow"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <select id="onboardActivitySelect" class="qty-unit-select" style="display:none;" aria-hidden="true" tabindex="-1">
+                <option value="sedentary">Sedentary (Desk job, minimal activity)</option>
+                <option value="light">Lightly Active (Light exercise 1-3 days/wk)</option>
+                <option value="moderate" selected>Moderately Active (Exercise 3-5 days/wk)</option>
+                <option value="very">Very Active (Hard exercise 6-7 days/wk)</option>
+                <option value="extra">Athlete (Heavy daily training / sports)</option>
+              </select>
+            </div>
+
+            <div class="onboarding-btn-row">
+              <button type="button" class="onboarding-back-btn" onclick="goToOnboardStep(3)">Back</button>
+              <button type="button" class="onboarding-next-btn" onclick="generateAndShowBlueprint()">
+                <span>Generate Plan</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 5: TAILORED BLUEPRINT REVEAL -->
+          <div id="onboardStepPlan" class="hidden" style="display:flex; flex-direction:column; gap:16px;">
+            <div>
+              <span class="onboarding-step-badge">Personalized Nutrition Blueprint</span>
+              <h3 class="onboarding-step-title" id="blueprintGreeting">Your Plan is Ready!</h3>
+              <p class="onboarding-step-sub">Calculated via Mifflin-St Jeor equation & dynamic TDEE.</p>
+            </div>
+
+            <div class="plan-blueprint-card">
+              <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                <span style="font-size:0.8rem; font-weight:700; color:var(--text2);">Daily Calorie Target</span>
+                <span style="font-size:0.72rem; color:var(--neon); font-weight:700;" id="blueprintBmrTdee">BMR: 1,600 · TDEE: 2,400</span>
+              </div>
+              <div class="plan-hero-val" id="blueprintCalories">1,950 <span style="font-size:1rem; font-weight:600; color:var(--text2);">kcal / day</span></div>
+
+              <!-- Macros Breakdown -->
+              <div class="plan-macros-grid">
+                <div class="plan-macro-box" style="border-top:3px solid var(--protein);">
+                  <span style="font-size:0.68rem; font-weight:800; color:var(--protein); text-transform:uppercase;">Protein</span>
+                  <span style="font-family:var(--font-display); font-size:1.05rem; font-weight:800;" id="blueprintProtein">135g</span>
+                  <span style="font-size:0.65rem; color:var(--text3);" id="blueprintProteinPct">28%</span>
+                </div>
+                <div class="plan-macro-box" style="border-top:3px solid var(--carbs);">
+                  <span style="font-size:0.68rem; font-weight:800; color:var(--carbs); text-transform:uppercase;">Carbs</span>
+                  <span style="font-family:var(--font-display); font-size:1.05rem; font-weight:800;" id="blueprintCarbs">210g</span>
+                  <span style="font-size:0.65rem; color:var(--text3);" id="blueprintCarbsPct">43%</span>
+                </div>
+                <div class="plan-macro-box" style="border-top:3px solid var(--fat);">
+                  <span style="font-size:0.68rem; font-weight:800; color:var(--fat); text-transform:uppercase;">Fat</span>
+                  <span style="font-family:var(--font-display); font-size:1.05rem; font-weight:800;" id="blueprintFat">52g</span>
+                  <span style="font-size:0.65rem; color:var(--text3);" id="blueprintFatPct">24%</span>
+                </div>
+              </div>
+
+              <!-- Hydration & Timeline -->
+              <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px dashed var(--border); padding-top:10px; margin-top:2px;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--water)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>
+                  <span style="font-size:0.78rem; font-weight:700; color:var(--text2);" id="blueprintWater">Water: 2.8 L / day</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--neon)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                  <span style="font-size:0.75rem; font-weight:700; color:var(--neon);" id="blueprintTimeline">Target: Maintain</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="onboarding-btn-row">
+              <button type="button" class="onboarding-back-btn" onclick="goToOnboardStep(4)">Adjust</button>
+              <button type="button" class="onboarding-next-btn" onclick="finalizeOnboardingPlan()">
+                <span>Start Tracking Now</span>
+              </button>
+            </div>
+          </div>
+
+          <div style="font-family: var(--font-display); font-size: 0.68rem; color: var(--text3); letter-spacing: 2px; text-transform: uppercase; font-weight: 700; text-align: center; margin-top: 6px;">
+            POWERED BY <span style="color: var(--neon);">DV STUDIOS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCAN OPTIONS MODAL -->
+    <div id="scanOptionsModal" class="modal-backdrop hidden">
+      <div class="modal-sheet" id="scanOptionsSheet" style="max-height:85vh; display:flex; flex-direction:column; padding: 24px; border-radius: 28px 28px 0 0;">
+        <div class="modal-header" style="margin-bottom: 16px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h2 class="modal-food-name" style="font-size:1.3rem;">Scan Preferences</h2>
+            <p class="modal-food-desc">Tune options to increase AI macro accuracy</p>
+          </div>
+          <button class="modal-close" onclick="closeScanOptionsModal()">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <div style="flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:20px; padding-bottom: 20px;">
+
+
+
+
+
+          <!-- Meal Notes / Custom Hints -->
+          <div style="display:flex; flex-direction:column; gap:6px;">
+            <p style="font-size:0.85rem; font-weight:700; color:var(--text2); display:flex; align-items:center; gap:6px;">
+              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:var(--neon);"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              Meal Notes / Hints (Optional)
+            </p>
+            <textarea id="scanNotesInput" placeholder="Add details to guide AI, e.g. 'made with olive oil', 'brown rice', '2 thick rotis', 'sugar free'" style="width:100%; height:80px; border-radius:14px; padding:12px; border:1px solid var(--border); background:var(--surface2); color:var(--text); font-family:var(--font-body); font-size:0.8rem; resize:none; box-sizing:border-box; outline:none; transition: border-color 0.2s;"></textarea>
+          </div>
+        </div>
+
+        <div style="padding:10px 0; display:flex; gap:12px;">
+          <button class="add-log-btn" id="btnSaveScanPrefs" style="flex:1; border:none; padding:14px; border-radius:12px; color:#07070d; font-family:var(--font-display); font-weight:700; font-size:0.95rem; cursor:pointer; background:linear-gradient(135deg, var(--neon), var(--neon2)); box-shadow:var(--neon-glow);">
+            Apply Preferences
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCAN LIMIT MODAL -->
+    <div id="scanLimitModal" class="modal-backdrop hidden">
+      <div class="modal-sheet" id="scanLimitSheet" style="max-height:85vh; display:flex; flex-direction:column; padding: 24px; border-radius: 24px; margin: auto; max-width: 420px; width: 90%;">
+        <div class="modal-header" style="flex-direction:column; align-items:center; text-align:center; padding-bottom:10px; margin-bottom: 20px;">
+          <div style="width:56px; height:56px; border-radius:50%; background:var(--neon-dim); display:flex; align-items:center; justify-content:center; margin-bottom:14px; color:var(--neon);">
+            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </div>
+          <h2 class="modal-food-name" style="font-size:1.4rem;">Daily Scan Limit Reached</h2>
+          <p class="modal-food-desc" style="margin-top:6px; font-size:0.85rem; line-height:1.45;">You have used all 3 free scans for today. Get 1 extra scan instantly by watching a short video ad!</p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-top:10px; padding-bottom:10px;">
+          <button class="add-log-btn" id="btnWatchAd" style="background:linear-gradient(135deg, var(--neon) 0%, #00dd77 50%, var(--neon2) 100%); width:100%; border:none; padding:14px; border-radius:12px; color:#07070d; font-family:var(--font-display); font-weight:700; font-size:0.95rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 4px 15px rgba(0,255,136,0.25);">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" class="svg-icon" style="margin-right: 4px;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+            Watch Ad for 1 Free Scan
+          </button>
+          
+          <!-- APK Promo Banner (only visible on Web) -->
+          <div id="webApkPromo" style="display: none; background: var(--neon-dim); border: 1px dashed var(--border2); padding: 14px; border-radius: 14px; margin-top: 4px; text-align: left; box-sizing: border-box; width: 100%;">
+            <p style="font-size: 0.8rem; font-weight: 700; color: var(--text); margin: 0 0 6px 0; display: flex; align-items: center; gap: 6px; font-family: var(--font-display);">
+              <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" style="color:var(--neon);"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+              MacroTracker for Android
+            </p>
+            <p style="font-size: 0.72rem; color: var(--text2); line-height: 1.45; margin: 0 0 12px 0; font-family: var(--font-body);">
+              Install our official Android App to unlock unlimited visual scans, background sync, and ad-supported scan extensions on mobile!
+            </p>
+            <a href="https://macrotracker-landing.vercel.app/macrotracker-v3.1.9.apk" target="_blank" download="macrotracker-v3.1.9.apk" style="display: inline-flex; align-items: center; gap: 6px; background: var(--neon); color: #ffffff; text-decoration: none; padding: 8px 16px; border-radius: 20px; font-size: 0.72rem; font-weight: 700; font-family: var(--font-display); box-shadow: 0 4px 10px rgba(255, 42, 75, 0.15);">
+              <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 2px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download Android APK
+            </a>
+          </div>
+          <button class="qty-btn" onclick="closeScanLimitModal()" style="width:100%; border-radius:12px; height:46px; font-weight:600; font-family:var(--font-body); font-size:0.85rem; background:var(--surface2); border:1px solid var(--border); color:var(--text); cursor:pointer;">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT/CONTACT MODAL -->
+    <div id="infoModal" class="modal-backdrop hidden">
+      <div class="modal-sheet info-modal-sheet" style="max-height:85vh; display:flex; flex-direction:column; padding: 24px; border-radius: 24px; margin: auto; max-width: 420px; width: 90%;">
+        <div class="modal-header" style="margin-bottom: 20px; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <h2 class="modal-food-name" id="infoModalTitle">Info</h2>
+            <p class="modal-food-desc" id="infoModalSub">Details</p>
+          </div>
+          <button class="modal-close" onclick="closeInfoModal()">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div id="infoModalContent" style="flex:1; overflow-y:auto; padding-right:4px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- UPDATE AVAILABLE MODAL -->
+    <div id="updateModal" class="modal-backdrop hidden">
+      <div class="modal-sheet" id="updateModalSheet" style="max-height:85vh; display:flex; flex-direction:column; padding: 24px; border-radius: 24px; margin: auto; max-width: 420px; width: 90%; text-align: center;">
+        <div class="modal-header" style="flex-direction:column; align-items:center; text-align:center; padding-bottom:10px; margin-bottom: 16px;">
+          <div style="width:60px; height:60px; border-radius:50%; background:var(--neon-dim); display:flex; align-items:center; justify-content:center; margin:0 auto 14px auto; color:var(--neon);">
+            <svg viewBox="0 0 24 24" width="30" height="30" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 9v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
+          </div>
+          <h2 class="modal-food-name" style="font-size:1.4rem;">New Update Available!</h2>
+          <span id="updateModalVersion" style="display:inline-block; margin-top:6px; background:var(--neon-dim); color:var(--neon); border:1px solid var(--border2); padding:3px 12px; border-radius:20px; font-weight:700; font-size:0.8rem;">v3.1.9</span>
+          <p id="updateModalDesc" class="modal-food-desc" style="margin-top:12px; font-size:0.85rem; line-height:1.5; color:var(--text2);">
+            A new high-speed version of MacroTracker is available with unified calorie goal synchronization, instant AI meal scanning, and UI improvements.
+          </p>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+          <button class="add-log-btn" id="btnDownloadUpdate" style="background:linear-gradient(135deg, var(--neon) 0%, #ff4d6d 100%); width:100%; border:none; padding:15px; border-radius:14px; color:#ffffff; font-family:var(--font-display); font-weight:700; font-size:0.95rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:var(--neon-glow);">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            Download & Update Now
+          </button>
+          <button class="qty-btn" id="btnIgnoreUpdate" style="width:100%; border-radius:14px; height:44px; font-weight:600; font-family:var(--font-body); font-size:0.85rem; background:var(--surface2); border:1px solid var(--border); color:var(--text2); cursor:pointer;">
+            Later
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUILT-IN PEDOMETER MODAL -->
+    <div id="pedometerModal" class="modal-backdrop hidden" onclick="closePedometerModal(event)">
+      <div class="modal-sheet" id="pedometerSheet" onclick="event.stopPropagation()" style="max-height:88vh; padding: 22px 20px 32px;">
+        <div class="modal-handle" style="margin-bottom:12px;"></div>
+        <div class="modal-header" style="padding-bottom: 12px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <h2 class="modal-food-name" style="font-size: 1.35rem; font-weight: 800;">Built-in Pedometer</h2>
+              <span id="pedometerModalBadge" class="pedometer-badge connected">Active</span>
+            </div>
+            <p class="modal-food-desc" style="font-size: 0.8rem; color: var(--text3); margin-top: 2px;">Real-time hardware step detector & active calorie tracker</p>
+          </div>
+          <button class="modal-close" onclick="closePedometerModal()">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <!-- Big Card Step Hero -->
+        <div class="glass-card" style="padding: 22px 20px; border-radius: 20px; background: var(--surface2); border: 1px solid var(--border); text-align: center; margin-bottom: 16px;">
+          <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text3); font-weight: 700;">Today's Steps</div>
+          <div id="pedometerModalSteps" style="font-family: var(--font-display); font-size: 2.8rem; font-weight: 900; color: var(--text); line-height: 1.15; margin: 8px 0 4px;">0</div>
+          <div style="font-size: 0.85rem; color: var(--text2); font-weight: 600;">Goal: <span id="pedometerModalGoal">10,000</span> steps (<span id="pedometerModalPct" style="color:var(--neon); font-weight:800;">0%</span>)</div>
+          
+          <div style="height: 8px; background: var(--bg3); border-radius: 99px; overflow: hidden; margin: 16px auto 0; max-width: 90%;">
+            <div id="pedometerModalProgressBar" style="height: 100%; width: 0%; background: linear-gradient(90deg, var(--neon), #00e5ff); border-radius: 99px; transition: width 0.3s ease;"></div>
+          </div>
+        </div>
+
+        <!-- 3-Column Metrics Grid: Distance, Active Burn, Active Time -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+          <div class="glass-card" style="padding: 12px 8px; text-align: center; border-radius: 14px; background: var(--bg3); border: 1px solid var(--border);">
+            <div style="font-size: 0.7rem; color: var(--text3); font-weight: 600;">Distance</div>
+            <div id="pedometerModalDistance" style="font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; color: #00ddff; margin-top: 4px;">0.00 km</div>
+          </div>
+          <div class="glass-card" style="padding: 12px 8px; text-align: center; border-radius: 14px; background: var(--bg3); border: 1px solid var(--border);">
+            <div style="font-size: 0.7rem; color: var(--text3); font-weight: 600;">Calories</div>
+            <div id="pedometerModalBurned" style="font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; color: #f97316; margin-top: 4px;">0 kcal</div>
+          </div>
+          <div class="glass-card" style="padding: 12px 8px; text-align: center; border-radius: 14px; background: var(--bg3); border: 1px solid var(--border);">
+            <div style="font-size: 0.7rem; color: var(--text3); font-weight: 600;">Active Time</div>
+            <div id="pedometerModalTime" style="font-family: var(--font-display); font-size: 1.05rem; font-weight: 800; color: var(--neon); margin-top: 4px;">0 min</div>
+          </div>
+        </div>
+
+        <!-- Sensor Status Row -->
+        <div class="glass-card" style="padding: 12px 14px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div style="width: 10px; height: 10px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 8px var(--neon);" id="pedometerSensorDot"></div>
+            <div>
+              <div style="font-size: 0.82rem; font-weight: 700; color: var(--text);" id="pedometerSensorTitle">Hardware Step Sensor</div>
+              <div style="font-size: 0.7rem; color: var(--text3);" id="pedometerSensorSub">Step detector active</div>
+            </div>
+          </div>
+          <button type="button" class="cuisine-chip" id="btnTogglePedometerTracking" onclick="togglePedometer()" style="margin: 0; padding: 6px 14px; font-size: 0.76rem; font-weight: 700; border-radius: 10px; background: var(--neon-dim); color: var(--neon); border: 1px solid var(--border2); cursor: pointer;">
+            Pause
+          </button>
+        </div>
+
+
+        <div style="display: flex; gap: 10px;">
+          <button type="button" class="qty-btn" onclick="resetPedometerSteps()" style="flex: 1; border-radius: 12px; height: 44px; font-weight: 600; font-size: 0.85rem; background: var(--surface2); border: 1px solid var(--border); color: var(--text3); cursor: pointer;">
+            Reset Steps
+          </button>
+          <button type="button" class="add-log-btn" onclick="closePedometerModal()" style="flex: 2; border: none; border-radius: 12px; height: 44px; font-weight: 700; font-family: var(--font-display); font-size: 0.9rem; color: #07070d; background: linear-gradient(135deg, var(--neon), var(--neon2)); box-shadow: var(--neon-glow); cursor: pointer;">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLINICAL HEALTH AUDIT MODAL (FOR DOCTORS, DIETITIANS & COLLEGE PROJECT EVALUATION) -->
+    <div id="clinicalReportModal" class="modal-backdrop hidden" onclick="closeClinicalReportModal(event)">
+      <div class="modal-sheet clinical-modal-sheet" id="clinicalReportSheet" onclick="event.stopPropagation()" style="max-height: 90vh; display: flex; flex-direction: column; padding: 22px 20px 28px;">
+        <div class="modal-handle"></div>
+        <div class="modal-header" style="padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 14px;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <h2 class="modal-food-name" style="font-size: 1.25rem; font-weight: 800;">Clinical Health Audit</h2>
+              <span class="pedometer-badge connected" style="font-size: 0.65rem; padding: 3px 8px;">Medical & Dietitian</span>
+            </div>
+            <p class="modal-food-desc" style="font-size: 0.78rem; color: var(--text3); margin-top: 2px;">Comprehensive biometric & metabolic compliance report</p>
+          </div>
+          <button class="modal-close" onclick="closeClinicalReportModal()">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <!-- Scrollable Document Area (Printable) -->
+        <div id="clinicalReportPrintArea" style="flex: 1; overflow-y: auto; padding-right: 4px;">
+          <!-- Dynamically generated in script.js -->
+        </div>
+
+        <!-- Modal Footer Actions -->
+        <div style="display: flex; gap: 10px; margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--border);">
+          <button type="button" class="qty-btn" onclick="closeClinicalReportModal()" style="flex: 1; border-radius: 12px; height: 44px; font-weight: 600; font-size: 0.85rem; background: var(--surface2); border: 1px solid var(--border); color: var(--text2); cursor: pointer;">
+            Close
+          </button>
+          <button type="button" class="add-log-btn" onclick="printClinicalReport()" style="flex: 2; border: none; border-radius: 12px; height: 44px; font-weight: 700; font-family: var(--font-display); font-size: 0.88rem; color: #07070d; background: linear-gradient(135deg, var(--neon), #00ddff); box-shadow: var(--neon-glow); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- IN-APP SELECT PICKER MODAL (SMOOTH BOTTOM SHEET WITHIN APP) -->
+    <div id="inAppPickerModal" class="modal-backdrop hidden" onclick="closeInAppPicker(event)">
+      <div class="modal-sheet" id="inAppPickerSheet" onclick="event.stopPropagation()">
+        <div class="modal-handle"></div>
+        <div class="modal-header" style="padding-bottom: 6px;">
+          <div>
+            <h3 class="modal-food-name" id="inAppPickerTitle" style="font-size: 1.15rem; font-weight: 800;">Select Option</h3>
+            <p class="modal-food-desc" id="inAppPickerDesc" style="font-size: 0.78rem; color: var(--text3); margin-top: 2px;">Choose an option from below</p>
+          </div>
+          <button class="modal-close" onclick="closeInAppPicker()" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="svg-icon"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <div id="inAppPickerOptionsList" class="picker-options-list" style="display: flex; flex-direction: column; gap: 8px; padding: 12px 0 32px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast hidden"></div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="script.js?v=3.2.0" defer></script>
+    <!-- FOOD LAB SCAN RESULTS MODAL -->
+    <div id="foodLabModal" class="modal-backdrop hidden" onclick="closeFoodLabModal(event)">
+      <div class="modal-sheet" id="foodLabSheet" onclick="event.stopPropagation()" style="max-height: 88vh; padding: 22px 20px 32px; overflow-y: auto;">
+        <div class="modal-handle"></div>
+        
+        <!-- Header -->
+        <div style="display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span id="foodLabScoreBadge" class="nutri-score-pill score-a">NUTRI-SCORE A</span>
+              <span id="foodLabNovaBadge" style="font-size: 0.72rem; font-weight: 700; color: var(--text2); background: var(--bg3); padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border);">Group 1</span>
+            </div>
+            <h3 id="foodLabProductName" style="font-family: var(--font-display); font-size: 1.28rem; font-weight: 800; color: var(--text); margin: 8px 0 2px;">Product Name</h3>
+            <p id="foodLabBrand" style="font-size: 0.8rem; color: var(--text3); margin: 0; font-weight: 600;">Brand</p>
+          </div>
+          <button class="modal-close modal-close-btn" onclick="closeFoodLabModal(event)" aria-label="Close">
+            <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+
+        <!-- Hidden Traps Alert Box -->
+        <div id="foodLabTrapsBox" class="glass-card" style="padding: 14px 16px; border-radius: 14px; margin-bottom: 16px; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25);">
+          <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 8px;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#ef4444" stroke-width="2.5"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+            <span style="font-size: 0.8rem; font-weight: 800; color: #ef4444; letter-spacing: 0.02em;">HIDDEN INGREDIENT ALERTS</span>
+          </div>
+          <div id="foodLabTrapsList" style="font-size: 0.82rem; color: var(--text); display: flex; flex-direction: column; gap: 6px; font-weight: 500;">
+            <!-- Traps items -->
+          </div>
+        </div>
+
+        <!-- 4-Macro Grid (Per 100g) -->
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px;">
+          <div style="background: var(--bg3); padding: 12px 6px; border-radius: 14px; text-align: center; border: 1px solid var(--border);">
+            <div style="font-size: 0.65rem; color: var(--text3); font-weight: 700; text-transform: uppercase;">Energy</div>
+            <div id="foodLabCal" style="font-size: 1rem; font-weight: 800; color: #10b981; font-family: var(--font-display); margin-top: 3px;">0 kcal</div>
+          </div>
+          <div style="background: var(--bg3); padding: 12px 6px; border-radius: 14px; text-align: center; border: 1px solid var(--border);">
+            <div style="font-size: 0.65rem; color: var(--text3); font-weight: 700; text-transform: uppercase;">Protein</div>
+            <div id="foodLabProtein" style="font-size: 1rem; font-weight: 800; color: #0284c7; font-family: var(--font-display); margin-top: 3px;">0g</div>
+          </div>
+          <div style="background: var(--bg3); padding: 12px 6px; border-radius: 14px; text-align: center; border: 1px solid var(--border);">
+            <div style="font-size: 0.65rem; color: var(--text3); font-weight: 700; text-transform: uppercase;">Carbs</div>
+            <div id="foodLabCarbs" style="font-size: 1rem; font-weight: 800; color: #d97706; font-family: var(--font-display); margin-top: 3px;">0g</div>
+          </div>
+          <div style="background: var(--bg3); padding: 12px 6px; border-radius: 14px; text-align: center; border: 1px solid var(--border);">
+            <div style="font-size: 0.65rem; color: var(--text3); font-weight: 700; text-transform: uppercase;">Fat</div>
+            <div id="foodLabFat" style="font-size: 1rem; font-weight: 800; color: #ea580c; font-family: var(--font-display); margin-top: 3px;">0g</div>
+          </div>
+        </div>
+
+        <!-- Clinical Dietitian Verdict Box -->
+        <div class="glass-card" style="padding: 14px 16px; border-radius: 14px; margin-bottom: 20px; background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.25);">
+          <div style="font-size: 0.72rem; font-weight: 800; color: #0891b2; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; display: flex; align-items: center; gap: 6px;">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#0891b2" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span>Dietitian Clinical Verdict</span>
+          </div>
+          <p id="foodLabVerdict" style="font-size: 0.84rem; color: var(--text); line-height: 1.5; margin: 0; font-weight: 500;"></p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: flex; gap: 10px;">
+          <button type="button" class="cuisine-chip" onclick="closeFoodLabModal(event)" style="flex: 1; margin: 0; height: 46px; justify-content: center; font-weight: 700; border-radius: 14px; font-size: 0.88rem; background: var(--bg3); border: 1px solid var(--border); color: var(--text2);">Dismiss</button>
+          <button type="button" id="foodLabLogBtn" class="add-log-btn" onclick="logFoodLabItem()" style="flex: 2; margin: 0; height: 46px; border-radius: 14px; font-weight: 800; font-size: 0.92rem; border: none; background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%); color: #ffffff; box-shadow: 0 4px 14px rgba(6, 182, 212, 0.4);">+ Log This Item</button>
+        </div>
+      </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://macrotracker-landing.vercel.app/sitemap.xml

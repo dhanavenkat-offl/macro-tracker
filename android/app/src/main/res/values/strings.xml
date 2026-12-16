@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MacroTracker</string>
+    <string name="title_activity_main">MacroTracker</string>
+    <string name="package_name">com.dvstudios.macrotracker</string>
+    <string name="custom_url_scheme">com.dvstudios.macrotracker</string>
+    <string name="server_client_id">411410523728-3c45tekhp8ms0forh5lsu8ukmkihqqgq.apps.googleusercontent.com</string>
+</resources>

@@ -1,0 +1,28 @@
+{
+  "name": "macrotracker",
+  "version": "3.1.9",
+  "description": "MacroTracker — Indian Food Intelligence and Nutrition Companion",
+  "main": "index.html",
+  "scripts": { "postinstall": "patch-package",
+    "build": "node build.js",
+    "cap-init": "npx cap init MacroTracker com.dvstudios.macrotracker --web-dir=www",
+    "cap-add": "npm run build && npx cap add android",
+    "cap-sync": "npm run build && npx cap sync",
+    "cap-open": "npx cap open android"
+  },
+  "author": "DV STUDIOS",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor-community/admob": "^8.0.0",
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/core": "^6.0.0",
+    "@capawesome-team/capacitor-android-foreground-service": "^6.2.0",
+    "@capgo/capacitor-pedometer": "^7.0.0",
+    "@codetrix-studio/capacitor-google-auth": "^3.4.0-rc.4"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "patch-package": "^8.0.1"
+  }
+}

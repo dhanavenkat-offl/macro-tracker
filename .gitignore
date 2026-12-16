@@ -1,0 +1,9 @@
+node_modules/
+.vercel
+.env*
+*.jks
+*.keystore
+*.apk
+*.aab
+www/
+scratch/

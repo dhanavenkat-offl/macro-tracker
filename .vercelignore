@@ -1,0 +1,15 @@
+node_modules
+android
+ios
+www
+.gradle
+.idea
+*.apk
+*.mp4
+*.docx
+*.pptx
+*.pdf
+scratch
+.git
+landing
+

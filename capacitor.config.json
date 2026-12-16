@@ -1,0 +1,17 @@
+{
+  "appId": "com.dvstudios.macrotracker",
+  "appName": "MacroTracker",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "GoogleAuth": {
+      "scopes": ["profile", "email"],
+      "serverClientId": "411410523728-3c45tekhp8ms0forh5lsu8ukmkihqqgq.apps.googleusercontent.com",
+      "clientId": "411410523728-3c45tekhp8ms0forh5lsu8ukmkihqqgq.apps.googleusercontent.com",
+      "forceCodeForRefreshToken": false
+    }
+  }
+}

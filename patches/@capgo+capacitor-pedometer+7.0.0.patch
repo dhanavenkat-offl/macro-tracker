@@ -1,0 +1,33 @@
+diff --git a/node_modules/@capgo/capacitor-pedometer/android/build.gradle b/node_modules/@capgo/capacitor-pedometer/android/build.gradle
+index 28e3ec8..7ba9adc 100644
+--- a/node_modules/@capgo/capacitor-pedometer/android/build.gradle
++++ b/node_modules/@capgo/capacitor-pedometer/android/build.gradle
+@@ -37,8 +37,8 @@ android {
+         abortOnError false
+     }
+     compileOptions {
+-        sourceCompatibility JavaVersion.VERSION_21
+-        targetCompatibility JavaVersion.VERSION_21
++        sourceCompatibility JavaVersion.VERSION_17
++        targetCompatibility JavaVersion.VERSION_17
+     }
+ }
+ 
+diff --git a/node_modules/@capgo/capacitor-pedometer/android/src/main/java/app/capgo/pedometer/CapacitorPedometerPlugin.java b/node_modules/@capgo/capacitor-pedometer/android/src/main/java/app/capgo/pedometer/CapacitorPedometerPlugin.java
+index b6ee134..fc435d9 100644
+--- a/node_modules/@capgo/capacitor-pedometer/android/src/main/java/app/capgo/pedometer/CapacitorPedometerPlugin.java
++++ b/node_modules/@capgo/capacitor-pedometer/android/src/main/java/app/capgo/pedometer/CapacitorPedometerPlugin.java
+@@ -157,9 +157,10 @@ public class CapacitorPedometerPlugin extends Plugin implements SensorEventListe
+ 
+     @Override
+     public void handleOnPause() {
+-        if (sensorManager != null && updatesActive) {
+-            sensorManager.unregisterListener(this);
+-        }
++        // Comment out unregistering to allow step tracking to continue in the background
++        // if (sensorManager != null && updatesActive) {
++        //     sensorManager.unregisterListener(this);
++        // }
+         super.handleOnPause();
+     }
+ 

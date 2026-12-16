@@ -1,0 +1,27 @@
+diff --git a/node_modules/@capawesome-team/capacitor-android-foreground-service/android/src/main/java/io/capawesome/capacitorjs/plugins/foregroundservice/AndroidForegroundService.java b/node_modules/@capawesome-team/capacitor-android-foreground-service/android/src/main/java/io/capawesome/capacitorjs/plugins/foregroundservice/AndroidForegroundService.java
+index d1153e2..cd5d4dd 100644
+--- a/node_modules/@capawesome-team/capacitor-android-foreground-service/android/src/main/java/io/capawesome/capacitorjs/plugins/foregroundservice/AndroidForegroundService.java
++++ b/node_modules/@capawesome-team/capacitor-android-foreground-service/android/src/main/java/io/capawesome/capacitorjs/plugins/foregroundservice/AndroidForegroundService.java
+@@ -34,7 +34,7 @@ public class AndroidForegroundService extends Service {
+             String title = notificationBundle.getString("title");
+             boolean silent = notificationBundle.getBoolean("silent", false);
+             ArrayList<Bundle> buttonsBundle = notificationBundle.getParcelableArrayList("buttons");
+-            int serviceType = extras.getInt("serviceType");
++            int serviceType = notificationBundle.getInt("serviceType");
+ 
+             PendingIntent contentIntent = buildContentIntent(id);
+             Notification.Builder builder;
+diff --git a/node_modules/@capawesome-team/capacitor-android-foreground-service/android/src/main/java/io/capawesome/capacitorjs/plugins/foregroundservice/ForegroundService.java b/node_modules/@capawesome-team/capacitor-android-foreground-service/android/src/main/java/io/capawesome/capacitorjs/plugins/foregroundservice/ForegroundService.java
+index 4a05220..1c7ff55 100644
+--- a/node_modules/@capawesome-team/capacitor-android-foreground-service/android/src/main/java/io/capawesome/capacitorjs/plugins/foregroundservice/ForegroundService.java
++++ b/node_modules/@capawesome-team/capacitor-android-foreground-service/android/src/main/java/io/capawesome/capacitorjs/plugins/foregroundservice/ForegroundService.java
+@@ -77,6 +77,9 @@ public class ForegroundService {
+         }
+ 
+         int iconResourceId = AssetUtil.getResourceID(plugin.getContext(), AssetUtil.getResourceBaseName(icon), "drawable");
++        if (iconResourceId == 0) {
++            iconResourceId = AssetUtil.getResourceID(plugin.getContext(), AssetUtil.getResourceBaseName(icon), "mipmap");
++        }
+         Bundle notificationBundle = new Bundle();
+         notificationBundle.putString("body", body);
+         notificationBundle.putInt("icon", iconResourceId);
